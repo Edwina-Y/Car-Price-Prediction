@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Car Price Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>🚗 Car Price Prediction</h1>
+
+<p class="subtitle">
+Predict the selling price of your car using Machine Learning
+</p>
+
+<form method="POST">
+
+<div class="row">
+
+<div class="input-box">
+
+<label>Brand</label>
+
+<select
+id="brand"
+name="brand"
+onchange="updateModels()"
+required>
+
+<option value="">Select Brand</option>
+
+{% for brand in brands %}
+
+<option value="{{ brand }}">
+
+{{ brand }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Model</label>
+
+<select
+id="model"
+name="model"
+required>
+
+<option value="">
+
+Select Model
+
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="input-box">
+
+<label>Year</label>
+
+<input
+type="number"
+name="year"
+placeholder="Enter Year"
+required>
+
+</div>
+
+<div class="input-box">
+
+<label>Kilometers Driven</label>
+
+<input
+type="number"
+name="km_driven"
+placeholder="Enter Kilometers"
+required>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="input-box">
+
+<label>Fuel Type</label>
+
+<select
+name="fuel"
+required>
+
+{% for fuel in fuels %}
+
+<option value="{{ fuel }}">
+
+{{ fuel }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Seller Type</label>
+
+<select
+name="seller_type"
+required>
+
+{% for seller in seller_types %}
+
+<option value="{{ seller }}">
+
+{{ seller }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+</div>
+<div class="row">
+
+    <div class="input-box">
+
+        <label>Transmission</label>
+
+        <select
+            name="transmission"
+            required>
+
+            {% for transmission in transmissions %}
+
+            <option value="{{ transmission }}">
+
+                {{ transmission }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <div class="input-box">
+
+        <label>Owner</label>
+
+        <select
+            name="owner"
+            required>
+
+            {% for owner in owners %}
+
+            <option value="{{ owner }}">
+
+                {{ owner }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="input-box">
+
+        <label>Mileage (km/l)</label>
+
+        <input
+            type="number"
+            step="0.1"
+            name="mileage_num"
+            placeholder="Enter Mileage"
+            required>
+
+    </div>
+
+    <div class="input-box">
+
+        <label>Engine (CC)</label>
+
+        <input
+            type="number"
+            step="0.1"
+            name="engine_num"
+            placeholder="Enter Engine Capacity"
+            required>
+
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="input-box">
+
+        <label>Max Power (BHP)</label>
+
+        <input
+            type="number"
+            step="0.1"
+            name="max_power_num"
+            placeholder="Enter Max Power"
+            required>
+
+    </div>
+
+    <div class="input-box">
+
+        <label>Seats</label>
+
+        <input
+            type="number"
+            name="seats"
+            placeholder="Enter Number of Seats"
+            required>
+
+    </div>
+
+</div>
+
+<div class="button-box">
+
+    <button type="submit">
+
+        🚗 Predict Price
+
+    </button>
+
+</div>
+
+</form>
+{% if prediction %}
+
+<div class="result">
+
+    <h2>Estimated Price</h2>
+
+    <h1>₹ {{ "{:,.2f}".format(prediction) }}</h1>
+
+</div>
+
+{% endif %}
+
+{% if error %}
+
+<div class="error">
+
+    {{ error }}
+
+</div>
+
+{% endif %}
+
+<script>
+const brandModelMap = {{ brand_model_json | tojson }};
+
+function updateModels() {
+
+    const brandSelect = document.getElementById("brand");
+    const modelSelect = document.getElementById("model");
+
+    const selectedBrand = brandSelect.value;
+
+    modelSelect.innerHTML = "";
+
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "";
+    defaultOption.text = "Select Model";
+    modelSelect.appendChild(defaultOption);
+
+    if (brandModelMap[selectedBrand]) {
+
+        brandModelMap[selectedBrand].forEach(function(model) {
+
+            const option = document.createElement("option");
+            option.value = model;
+            option.text = model;
+
+            modelSelect.appendChild(option);
+
+        });
+
+    }
+
+}
+</script>
+
+</html>
